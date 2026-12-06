@@ -21,17 +21,44 @@ namespace KatalogProduktow4
         public MainWindow()
         {
             InitializeComponent();
+            KategorieComboBox.ItemsSource = new string[] { "Elektronika", "Odzież", "Książki", "Meble" };
+            KategorieComboBox.SelectedIndex = 0;
         }
         // Metoda obliczająca wartość zamówienia na podstawie ceny i ilości. Oblicz metoda jest wywoływana po kliknięciu przycisku "Oblicz". Wartość zamówienia jest wyświetlana w kontrolce TextBlock.
         private void Oblicz(object sender, RoutedEventArgs e)
         {
-            // Pobranie wartości ceny i ilości z kontrolek TextBox. Parse konwertuje tekst na typ double i int. Następnie obliczana jest wartość zamówienia poprzez pomnożenie ceny przez ilość. Wynik jest wyświetlany w kontrolce TextBlock.
-            double cena = double.Parse(CenaTextBox.Text);
-            int ilosc = int.Parse(IloscTextBox.Text);
 
-            double wynik = cena * ilosc; 
 
-            WynikTextBlock.Text = "Wartosc zamowienia: " + wynik;
+
+            double cena;
+            int ilosc;
+
+            if (!double.TryParse(CenaTextBox.Text, out cena))
+            {
+                WynikTextBlock.Text = "Nieprawidłowa wartość ceny.";
+                return;
+            }
+
+            if (!int.TryParse(IloscTextBox.Text, out ilosc))
+            {
+                WynikTextBlock.Text = "Nieprawidłowa wartość ilości.";
+                return;
+            }
+
+            if (cena <= 0 || ilosc <= 0)
+            {
+                WynikTextBlock.Text = "Cena i ilość muszą być większe od 0";
+                return;
+            }
+            
+            // Pobranie wartości ceny i ilości z kontrolek TextBox. Parse konwertuje tekst na typ double i int. Następnie obliczana jest wartość zamówienia poprzez pomnożenie ceny przez ilość. Wynik jest wyświetlany w kontrolce TextBlock.,
+            //double cena = double.Parse(CenaTextBox.Text);
+            //int ilosc = int.Parse(IloscTextBox.Text);
+
+            //double wynik = cena * ilosc; 
+            
+            double wartoscZamowienia = cena * ilosc;
+            WynikTextBlock.Text = "Wartosc zamowienia: " + wartoscZamowienia;
         }
     }
 }
