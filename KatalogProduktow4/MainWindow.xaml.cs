@@ -30,52 +30,70 @@ namespace KatalogProduktow4
 
             produkty.Add(new Produkt { Nazwa = "Laptop", Cena = 3500, Ilosc = 5, Kategoria = "Elektronika" });
             produkty.Add(new Produkt { Nazwa = "Koszula", Cena = 120, Ilosc = 10, Kategoria = "Odzież" });
-            // wyświetlanie
+            // wyświetlanie 
             DataContext = this;
 
         }
         // Metoda obliczająca wartość zamówienia
         private void Oblicz(object sender, RoutedEventArgs e)
         {
-
-
-
             double cena;
             int ilosc;
 
-            if (!double.TryParse(CenaTextBox.Text, out cena) || cena <= 0)
+            if (!double.TryParse(CenaTextBox.Text, out  cena) || cena <= 0)
             {
                 WynikTextBlock.Text = "Nieprawidłowa wartość ceny.";
                 return;
             }
 
-            if (!int.TryParse(IloscTextBox.Text, out ilosc) || ilosc <= 0)
+            if (!int.TryParse(IloscTextBox.Text, out  ilosc) || ilosc <= 0)
             {
                 WynikTextBlock.Text = "Nieprawidłowa wartość ilości.";
                 return;
             }
+
             // Bierze wartość z ComboBox i przypisuje ją do zmiennej kategoria. Jesli po lewej null to pokazuje to co napis po prawej
             string kategoria = KategorieComboBox.SelectedItem as string ?? "brak kategorii";
+            double wartoscZamowienia = cena * ilosc;
+            if (PromocjaCheckBox.IsChecked == true)
+            {
+                wartoscZamowienia *= 0.9;
+            }
 
+            WynikTextBlock.Text = $"{NazwaTextBox.Text} ({kategoria}): {wartoscZamowienia:F2} zł";
         }
+        
+        
 
         private void DodajProdukt(object sender, RoutedEventArgs e)
         {
-            
+
             string nazwa = NazwaTextBox.Text;
-            double cena = double.TryParse(CenaTextBox.Text, out double parsedCena) ? parsedCena : 0;
-            int ilosc = int.Parse(IloscTextBox.Text);
+            if (!double.TryParse(CenaTextBox.Text, out double cena) || cena < 0)
+            {
+                MessageBox.Show("Niepoprawna wartość ceny.", "Błąd",
+                                MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            if (!int.TryParse(IloscTextBox.Text, out int ilosc) || ilosc < 0)
+            {
+                MessageBox.Show("Niepoprawna wartość ilości.", "Błąd",
+                                MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
             string kategoria = KategorieComboBox.SelectedItem as string ?? "brak kategorii";
+
             produkty.Add(new Produkt { Nazwa = nazwa, Cena = cena, Ilosc = ilosc, Kategoria = kategoria });
-            double wartoscZamowienia = cena * ilosc;
-            WynikTextBlock.Text = "Wartosc zamowienia: " + wartoscZamowienia;
         }
+  
 
         // Pobranie wartości ceny i ilości z kontrolek TextBox. Parse konwertuje tekst na typ double i int. Następnie obliczana jest wartość zamówienia poprzez pomnożenie ceny przez ilość. Wynik jest wyświetlany w kontrolce TextBlock.,
         //double cena = double.Parse(CenaTextBox.Text);
         //int ilosc = int.Parse(IloscTextBox.Text);
 
-        //double wynik = cena * ilosc; 
+    //double wynik = cena * ilosc; 
         private void UsunProdukt(object sender, RoutedEventArgs e)
         {
             if (ListaProduktow.SelectedItem is Produkt wybranyProdukt)
