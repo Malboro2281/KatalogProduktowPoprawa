@@ -19,9 +19,9 @@ namespace KatalogProduktow4
 
     public partial class MainWindow : Window
     {
-        // kolekcja jako POLE klasy - korzystają z niej konstruktor i wszystkie zdarzenia
-        ObservableCollection<Produkt> produkty = new ObservableCollection<Produkt>();
-            
+        // kolekcja jako wlasciwosc klasy MainWindow
+        public ObservableCollection<Produkt> produkty { get; set; } = new ObservableCollection<Produkt>();
+
         public MainWindow()
         {
             InitializeComponent();
@@ -30,10 +30,11 @@ namespace KatalogProduktow4
 
             produkty.Add(new Produkt { Nazwa = "Laptop", Cena = 3500, Ilosc = 5, Kategoria = "Elektronika" });
             produkty.Add(new Produkt { Nazwa = "Koszula", Cena = 120, Ilosc = 10, Kategoria = "Odzież" });
-            ListaProduktow.ItemsSource = produkty;
+            // wyświetlanie
+            DataContext = this;
 
         }
-        // Metoda obliczająca wartość zamówienia na podstawie ceny i ilości. Oblicz metoda jest wywoływana po kliknięciu przycisku "Oblicz". Wartość zamówienia jest wyświetlana w kontrolce TextBlock.
+        // Metoda obliczająca wartość zamówienia
         private void Oblicz(object sender, RoutedEventArgs e)
         {
 
@@ -53,6 +54,7 @@ namespace KatalogProduktow4
                 WynikTextBlock.Text = "Nieprawidłowa wartość ilości.";
                 return;
             }
+            // Bierze wartość z ComboBox i przypisuje ją do zmiennej kategoria. Jesli po lewej null to pokazuje to co napis po prawej
             string kategoria = KategorieComboBox.SelectedItem as string ?? "brak kategorii";
 
         }

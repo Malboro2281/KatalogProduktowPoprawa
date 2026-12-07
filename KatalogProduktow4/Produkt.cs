@@ -6,8 +6,9 @@ using System.Threading.Tasks;
 
 namespace KatalogProduktow4
 {
-    internal class Produkt
+    public class Produkt
     {
+        // mozna czytac i zapisywac wartosci do pola Nazwa, Cena, Ilosc, Kategoria puste nawiasy zeby bylo pusto a nie null
         public string Nazwa { get; set; } = "";
         private double cena;
         public double Cena
@@ -18,9 +19,14 @@ namespace KatalogProduktow4
         public int Ilosc { get; set; }
         public string Kategoria { get; set; } = "";
 
-        public override string ToString()
+        public double WartoscMagazynu
         {
-            return $"{Nazwa} ({Kategoria}): {Cena:F2} zł, ilość: {Ilosc}";
+            get { return Cena * Ilosc; }
         }
+        // metoda zwracająca string z informacjami o produkcie wszystko w {} zamienia na wartosci zmiennych 
+        //public override string ToString()
+        //{
+        //    return $"{Nazwa} ({Kategoria}): {Cena:F2} zł, ilość: {Ilosc}";
+        //}
     }
 }
