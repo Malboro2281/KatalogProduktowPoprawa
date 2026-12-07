@@ -19,7 +19,7 @@ namespace KatalogProduktow4
 
     public partial class MainWindow : Window
     {
-        // kolekcja jako wlasciwosc klasy MainWindow
+        // kolekcja powiadawionca o dodaniu i usuwaniu
         public ObservableCollection<Produkt> produkty { get; set; } = new ObservableCollection<Produkt>();
 
         public MainWindow()
@@ -40,13 +40,13 @@ namespace KatalogProduktow4
             double cena;
             int ilosc;
 
-            if (!double.TryParse(CenaTextBox.Text, out  cena) || cena <= 0)
+            if (!double.TryParse(CenaTextBox.Text, out cena) || cena <= 0)
             {
                 WynikTextBlock.Text = "Nieprawidłowa wartość ceny.";
                 return;
             }
 
-            if (!int.TryParse(IloscTextBox.Text, out  ilosc) || ilosc <= 0)
+            if (!int.TryParse(IloscTextBox.Text, out ilosc) || ilosc <= 0)
             {
                 WynikTextBlock.Text = "Nieprawidłowa wartość ilości.";
                 return;
@@ -62,8 +62,8 @@ namespace KatalogProduktow4
 
             WynikTextBlock.Text = $"{NazwaTextBox.Text} ({kategoria}): {wartoscZamowienia:F2} zł";
         }
-        
-        
+
+
 
         private void DodajProdukt(object sender, RoutedEventArgs e)
         {
@@ -87,25 +87,67 @@ namespace KatalogProduktow4
 
             produkty.Add(new Produkt { Nazwa = nazwa, Cena = cena, Ilosc = ilosc, Kategoria = kategoria });
         }
-  
+
 
         // Pobranie wartości ceny i ilości z kontrolek TextBox. Parse konwertuje tekst na typ double i int. Następnie obliczana jest wartość zamówienia poprzez pomnożenie ceny przez ilość. Wynik jest wyświetlany w kontrolce TextBlock.,
         //double cena = double.Parse(CenaTextBox.Text);
         //int ilosc = int.Parse(IloscTextBox.Text);
 
-    //double wynik = cena * ilosc; 
+        //double wynik = cena * ilosc; 
+        private void PokazZaznaczony(object sender, SelectionChangedEventArgs e)
+        {
+            if (ListaProduktow.SelectedItem is not Produkt p) return;
+
+            NazwaTextBox.Text = p.Nazwa;
+            CenaTextBox.Text = p.Cena.ToString("F2");
+            IloscTextBox.Text = p.Ilosc.ToString();
+        }
+
+        private void Zapisz(object sender, RoutedEventArgs e)
+        {
+            if (ListaProduktow.SelectedItem is not Produkt p)
+            {
+                WynikTextBlock.Text = "Nie wybrano produktu do zapisania";
+                return;
+            }
+
+            if (!double.TryParse(CenaTextBox.Text, out double cena) || cena < 0)
+            {
+                WynikTextBlock.Text = "Niepoprawna wartość ceny";
+                return;
+            }
+
+            if (!int.TryParse(IloscTextBox.Text, out int ilosc) || ilosc < 0)
+            {
+                WynikTextBlock.Text = "Niepoprawna wartość ilości";
+                return;
+            }
+
+            p.Nazwa = NazwaTextBox.Text;
+            p.Cena = cena;
+            p.Ilosc = ilosc;
+            WynikTextBlock.Text = $"Zapisano zmiany dla produktu: {p.Nazwa}";
+        }
+
         private void UsunProdukt(object sender, RoutedEventArgs e)
         {
             if (ListaProduktow.SelectedItem is Produkt wybranyProdukt)
             {
-                produkty.Remove(wybranyProdukt);
+                MessageBoxResult wynik = MessageBox.Show(
+                    $"Czy na pewno chcesz usunąć produkt: {wybranyProdukt.Nazwa}?",
+                    "Potwierdzenie", MessageBoxButton.YesNo, MessageBoxImage.Question);
+
+                if (wynik == MessageBoxResult.Yes)
+                {
+                    produkty.Remove(wybranyProdukt);
+                }
             }
             else
             {
                 MessageBox.Show("Nie wybrano produktu do usunięcia.", "Błąd",
                                 MessageBoxButton.OK, MessageBoxImage.Error);
             }
-
         }
+    
     }
 }
