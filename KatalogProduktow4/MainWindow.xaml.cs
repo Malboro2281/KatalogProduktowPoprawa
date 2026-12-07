@@ -19,7 +19,7 @@ namespace KatalogProduktow4
 
     public partial class MainWindow : Window
     {
-        // kolekcja powiadawionca o dodaniu i usuwaniu
+        // kolekcja jako publiczna wlasciwosc powiadawionca o dodaniu i usuwaniu
         public ObservableCollection<Produkt> produkty { get; set; } = new ObservableCollection<Produkt>();
 
         public MainWindow()
@@ -30,7 +30,7 @@ namespace KatalogProduktow4
 
             produkty.Add(new Produkt { Nazwa = "Laptop", Cena = 3500, Ilosc = 5, Kategoria = "Elektronika" });
             produkty.Add(new Produkt { Nazwa = "Koszula", Cena = 120, Ilosc = 10, Kategoria = "Odzież" });
-            // wyświetlanie 
+            // Binding szuka wlasciwosci w tym  oknie i ustawia ja jako zrodlo danych dla ListBox
             DataContext = this;
 
         }
@@ -40,13 +40,13 @@ namespace KatalogProduktow4
             double cena;
             int ilosc;
 
-            if (!double.TryParse(CenaTextBox.Text, out cena) || cena <= 0)
+            if (!double.TryParse(CenaTextBox.Text, out cena) || cena < 0)
             {
                 WynikTextBlock.Text = "Nieprawidłowa wartość ceny.";
                 return;
             }
 
-            if (!int.TryParse(IloscTextBox.Text, out ilosc) || ilosc <= 0)
+            if (!int.TryParse(IloscTextBox.Text, out ilosc) || ilosc < 0)
             {
                 WynikTextBlock.Text = "Nieprawidłowa wartość ilości.";
                 return;
@@ -84,6 +84,8 @@ namespace KatalogProduktow4
             }
 
             string kategoria = KategorieComboBox.SelectedItem as string ?? "brak kategorii";
+
+            // po lewej wlasciwosci z klasy Produkt a po prawej zmienna z metody DodajProdukt
 
             produkty.Add(new Produkt { Nazwa = nazwa, Cena = cena, Ilosc = ilosc, Kategoria = kategoria });
         }

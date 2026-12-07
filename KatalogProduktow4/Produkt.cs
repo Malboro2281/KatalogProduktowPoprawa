@@ -48,11 +48,14 @@ namespace KatalogProduktow4
         // wydarzenie na ktore podpisuje sie WPF i w momencie zmiany wartosci wlasciwosci wywola sie metoda Zmiana ktora powiadomi WPF ze zmienila sie wartosc wlasciwosci i trzeba odswiezyc widok
         public event PropertyChangedEventHandler PropertyChanged;
 
-        // wlasciowosc o takie nazwie sie zmienila i powiadamia WPF ze trzeba odswiezyc widok
+        // wlasciowosc o takie nazwie sie zmienila i powiadamia WPF ze trzeba odswiezyc widok tylko jesli ktos jest podpisany na to wydarzenie PropertyChanged
         private void Zmiana(string nazwaWlasciwosci)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nazwaWlasciwosci));
         }
+
+
+
         // metoda zwracająca string z informacjami o produkcie wszystko w {} zamienia na wartosci zmiennych 
         //public override string ToString()
         //{
